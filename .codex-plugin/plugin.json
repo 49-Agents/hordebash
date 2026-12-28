@@ -1,0 +1,30 @@
+{
+  "name": "hordebash",
+  "version": "0.1.0",
+  "description": "Run a fleet of AI coding sessions from one chat, with a live local page. Also includes the classic Manager and Builder loop.",
+  "author": {
+    "name": "49agents LLC"
+  },
+  "license": "MIT",
+  "keywords": [
+    "manager",
+    "worker",
+    "review",
+    "coordination",
+    "inbox",
+    "tmux"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Hordebash",
+    "shortDescription": "Run a fleet of AI coding sessions from one chat.",
+    "longDescription": "One chat, the Manager, runs planners and workers in their own terminals and git worktrees, on Claude Code or Codex. A local page shows the fleet live.",
+    "developerName": "49agents LLC",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": "Run this work through the Hordebash fleet."
+  }
+}

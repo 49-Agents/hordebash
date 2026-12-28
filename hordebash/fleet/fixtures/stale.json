@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "generation": 12,
+  "observed_at": "2026-12-21T14:10:00Z",
+  "published_at": "2026-12-21T14:20:00Z",
+  "complete": true,
+  "runs": [
+    {
+      "id": "R01",
+      "mode": "build",
+      "phase": "building",
+      "plan": 1,
+      "version": 1,
+      "release": "released",
+      "reviewer": "P01",
+      "counts": {
+        "sessions": 3,
+        "active": 2,
+        "in_review": 0,
+        "on_hold": 1
+      },
+      "last_event_at": "2026-12-21T14:09:45Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "M01",
+      "run": "R01",
+      "parent": null,
+      "role": "manager",
+      "can_start": true,
+      "reviewer": null,
+      "attempt": 1,
+      "client": "claude-code",
+      "model": "Opus 5.5",
+      "selection": "named",
+      "effort": "xhigh",
+      "model_status": "confirmed",
+      "account": "C01",
+      "workflow": "idle",
+      "runtime": "idle",
+      "active_at": "2026-12-21T14:02:00Z",
+      "heartbeat_at": "2026-12-21T14:09:50Z"
+    },
+    {
+      "id": "P01",
+      "run": "R01",
+      "parent": "M01",
+      "role": "planner",
+      "can_start": false,
+      "reviewer": null,
+      "attempt": 1,
+      "client": "codex",
+      "model": "Astra 6.3",
+      "selection": "default",
+      "effort": "xhigh",
+      "model_status": "confirmed",
+      "account": "X01",
+      "workflow": "planning",
+      "runtime": "active",
+      "active_at": "2026-12-21T14:09:45Z",
+      "heartbeat_at": "2026-12-21T14:09:55Z"
+    },
+    {
+      "id": "W01",
+      "run": "R01",
+      "parent": "M01",
+      "role": "worker",
+      "can_start": false,
+      "reviewer": "P01",
+      "attempt": 1,
+      "client": "deepseek",
+      "model": "DeepSeek",
+      "selection": "default",
+      "effort": "max",
+      "model_status": "confirmed",
+      "account": "D01",
+      "workflow": "working",
+      "runtime": "active",
+      "active_at": "2026-12-21T14:09:40Z",
+      "heartbeat_at": "2026-12-21T14:09:55Z"
+    }
+  ],
+  "accounts": [
+    {
+      "alias": "C01",
+      "email": null,
+      "provider": "claude-code",
+      "availability": "available",
+      "active_turns": 0,
+      "bench_reason": null,
+      "bench_until": null,
+      "estimate": false,
+      "windows": [
+        {
+          "scope": "5h",
+          "used": 0.25,
+          "resets_at": "2026-12-21T17:00:00Z"
+        }
+      ],
+      "sample_source": "client_event",
+      "sample_age_s": 720
+    },
+    {
+      "alias": "X01",
+      "email": null,
+      "provider": "codex",
+      "availability": "available",
+      "active_turns": 1,
+      "bench_reason": null,
+      "bench_until": null,
+      "estimate": false,
+      "windows": [
+        {
+          "scope": "5h",
+          "used": 0.15,
+          "resets_at": "2026-12-21T17:30:00Z"
+        }
+      ],
+      "sample_source": "app_server",
+      "sample_age_s": 660
+    },
+    {
+      "alias": "D01",
+      "email": null,
+      "provider": "deepseek",
+      "availability": "available",
+      "active_turns": 1,
+      "bench_reason": null,
+      "bench_until": null,
+      "estimate": false,
+      "windows": [],
+      "sample_source": "none",
+      "sample_age_s": null
+    }
+  ],
+  "events": [
+    {
+      "seq": 10,
+      "at": "2026-12-21T14:09:45Z",
+      "run": "R01",
+      "action": "task_assigned",
+      "subjects": ["W01"],
+      "from_account": null,
+      "to_account": null,
+      "retained_changes": null,
+      "version": 1,
+      "round": 1
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>hordebash · fleet</title>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/map.css">
+<script src="/assets/map.js" type="module"></script>
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="frame">
+  <a class="brand" href="#map" aria-label="Hordebash fleet map">hordebash</a>
+  <nav aria-label="Screens">
+    <a class="map" id="nav-map" href="#map">map</a>
+    <a class="overview" id="nav-fleet" href="#fleet">fleet</a>
+    <a class="detail" id="nav-run" href="#run">run</a>
+    <a class="pool" id="nav-accounts" href="#accounts">accounts</a>
+  </nav>
+  <div class="stamp" id="header-stamp" aria-live="polite">read only</div>
+</header>
+<main id="main-content" tabindex="-1">
+  <div class="frame status-banner" id="status-banner" role="status" aria-live="polite" hidden></div>
+
+  <section id="screen-unavailable" class="screen" aria-labelledby="unavailable-title" hidden>
+    <div class="frame sheet">
+      <div class="summary">
+        <div>
+          <div class="kicker">00 &nbsp; / &nbsp; status</div>
+          <h1 id="unavailable-title">snapshot unavailable</h1>
+          <p class="lede" id="unavailable-lede">Waiting for the first fleet snapshot. Retrying automatically.</p>
+        </div>
+      </div>
+      <div class="note"><span class="label">read only</span><span>This viewer serves published fleet metadata only and retries when the snapshot becomes available.</span></div>
+    </div>
+  </section>
+
+  <section id="screen-map" class="screen" aria-label="Map of the fleet" hidden>
+    <div id="map-stage">
+      <canvas id="map-ink" aria-hidden="true"></canvas>
+      <canvas id="map-dots" aria-hidden="true"></canvas>
+      <div id="map-world"></div>
+      <template id="map-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></template>
+      <section id="map-logins" aria-label="Accounts and usage left" hidden></section>
+      <div id="map-panes"></div>
+      <p id="map-empty" hidden></p>
+    </div>
+    <div id="map-foot">
+      <div id="map-legend"></div>
+      <div id="map-tools">
+        <button type="button" id="map-ended" aria-pressed="false" hidden></button>
+        <button type="button" id="map-tidy" hidden>Tidy up</button>
+        <button type="button" id="map-out" aria-label="Zoom out">−</button>
+        <button type="button" id="map-fit" aria-label="Fit the chart to the window">100%</button>
+        <button type="button" id="map-in" aria-label="Zoom in">+</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-fleet" class="screen" aria-labelledby="fleet-title" hidden>
+    <div class="frame sheet">
+      <div class="summary">
+        <div>
+          <div class="kicker">01 &nbsp; / &nbsp; overview</div>
+          <h1 id="fleet-title">the fleet</h1>
+          <p class="lede" id="fleet-lede"></p>
+        </div>
+        <dl class="metrics" id="fleet-metrics"></dl>
+      </div>
+      <div class="bar">
+        <h2>sessions</h2>
+        <div class="meta small" id="fleet-meta"></div>
+      </div>
+      <div id="fleet-body"></div>
+      <div class="note" id="fleet-note"><span class="label">model choice</span><span>Defaults and named models are fixed per session at start. Account rotation preserves the same conversation.</span></div>
+    </div>
+  </section>
+
+  <section id="screen-run" class="screen" aria-labelledby="run-title" hidden>
+    <div class="frame summary">
+      <div>
+        <div class="kicker" id="run-kicker"></div>
+        <h1 id="run-title">run</h1>
+        <p class="lede" id="run-lede"></p>
+        <div class="run-meta-row small" id="run-plan-meta"></div>
+        <nav class="run-switcher" id="run-switcher" aria-label="Runs" hidden></nav>
+      </div>
+      <dl class="metrics" id="run-metrics"></dl>
+    </div>
+    <div class="dark" id="run-attempt-band" hidden>
+      <div class="frame incident" id="run-attempt-detail"></div>
+    </div>
+    <div class="frame detailgrid" id="run-detail-grid">
+      <div>
+        <div class="bar"><h3>the team</h3><span class="small">session creation &amp; attempt inspector</span></div>
+        <ul class="branch" id="run-team"></ul>
+      </div>
+      <div>
+        <div class="bar"><h3>recent events</h3><span class="small">UTC &nbsp; · &nbsp; latest 20</span></div>
+        <div class="events" id="run-events"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-accounts" class="screen" aria-labelledby="accounts-title" hidden>
+    <div class="frame sheet">
+      <div class="summary">
+        <div>
+          <div class="kicker">03 &nbsp; / &nbsp; subscriptions</div>
+          <h1 id="accounts-title">accounts</h1>
+          <p class="lede" id="accounts-lede"></p>
+        </div>
+        <dl class="metrics" id="accounts-metrics"></dl>
+      </div>
+      <div class="bar"><h2>usage windows</h2><span class="small">share used &nbsp; / &nbsp; resets in UTC</span></div>
+      <div id="accounts-body"></div>
+      <div class="note"><span class="label">sample age</span><span>Readings older than ten minutes are stale. Unknown windows have no usable reading. Turn counts show current activity across the pool.</span></div>
+    </div>
+  </section>
+</main>
+<footer class="frame">
+  <span>hordebash &nbsp; / &nbsp; local fleet</span>
+  <span id="footer-meta">read-only snapshot</span>
+</footer>
+</body>
+</html>

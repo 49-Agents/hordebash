@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hordebash"
+version = "0.1.0"
+description = "Run a fleet of AI coding sessions from one chat: planners plan, workers build, a live page shows it all."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "hordebash/fleet/web/OFL-ZenKakuGothicNew.txt"]
+authors = [{ name = "49agents LLC" }]
+keywords = ["claude-code", "codex", "agents", "orchestration", "tmux", "mcp"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Environment :: Console",
+    "Topic :: Software Development",
+]
+# The fleet server uses mcp internals, so the version is pinned exactly.
+dependencies = ["mcp==2.4.0"]
+
+[project.scripts]
+hordebash = "hordebash.cli:main"
+
+[project.urls]
+Homepage = "https://49agents.com"
+Repository = "https://github.com/49-Agents/hordebash"
+
+[tool.setuptools]
+py-modules = ["hordebash_cli"]
+
+[tool.setuptools.packages.find]
+include = ["hordebash*"]
+
+[tool.setuptools.package-data]
+"hordebash.fleet" = ["briefs/*.md", "fixtures/*.json", "web/*"]

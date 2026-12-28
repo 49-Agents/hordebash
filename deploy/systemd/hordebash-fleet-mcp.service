@@ -1,0 +1,16 @@
+[Unit]
+Description=Hordebash fleet MCP server (loopback only)
+After=network.target
+
+[Service]
+# Restarting the service leaves the agents' terminals running.
+KillMode=process
+Type=simple
+WorkingDirectory=%h
+# Path of the `hordebash` command; `pipx install` puts it in ~/.local/bin. Change it if yours is elsewhere.
+ExecStart=%h/.local/bin/hordebash fleet serve --host 127.0.0.1 --port 2151
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

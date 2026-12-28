@@ -1,0 +1,14 @@
+{
+  "name": "hordebash",
+  "owner": {
+    "name": "49agents LLC"
+  },
+  "plugins": [
+    {
+      "name": "hordebash",
+      "source": "./",
+      "description": "Hordebash: one chat, the Manager, runs a fleet of Claude Code and Codex sessions. Planners plan, workers build in their own git worktrees, and a local page shows the fleet live.",
+      "category": "productivity"
+    }
+  ]
+}

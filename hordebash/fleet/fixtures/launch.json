@@ -1,0 +1,318 @@
+{
+  "schema": 1,
+  "generation": 42,
+  "observed_at": "2026-12-21T14:20:00Z",
+  "published_at": "2026-12-21T14:20:01Z",
+  "complete": true,
+  "runs": [
+    {
+      "id": "R07",
+      "mode": "build",
+      "phase": "review",
+      "plan": 1,
+      "version": 3,
+      "release": "released",
+      "reviewer": "P01",
+      "counts": {
+        "sessions": 5,
+        "active": 3,
+        "in_review": 1,
+        "on_hold": 1
+      },
+      "last_event_at": "2026-12-21T14:18:50Z"
+    },
+    {
+      "id": "R08",
+      "mode": "plan",
+      "phase": "open",
+      "plan": null,
+      "version": null,
+      "release": "none",
+      "reviewer": null,
+      "counts": {
+        "sessions": 2,
+        "active": 1,
+        "in_review": 0,
+        "on_hold": 1
+      },
+      "last_event_at": "2026-12-21T14:05:38Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "M01",
+      "run": "R07",
+      "parent": null,
+      "role": "manager",
+      "can_start": true,
+      "reviewer": null,
+      "attempt": 1,
+      "client": "claude-code",
+      "model": "Opus 5.6",
+      "selection": "named",
+      "effort": "xhigh",
+      "model_status": "confirmed",
+      "account": "C02",
+      "workflow": "idle",
+      "runtime": "idle",
+      "active_at": "2026-12-21T14:09:10Z",
+      "heartbeat_at": "2026-12-21T14:19:55Z"
+    },
+    {
+      "id": "P01",
+      "run": "R07",
+      "parent": "M01",
+      "role": "planner",
+      "can_start": true,
+      "reviewer": null,
+      "attempt": 1,
+      "client": "codex",
+      "model": "Astra 6.3",
+      "selection": "default",
+      "effort": "xhigh",
+      "model_status": "confirmed",
+      "account": "X01",
+      "workflow": "reviewing",
+      "runtime": "active",
+      "active_at": "2026-12-21T14:19:55Z",
+      "heartbeat_at": "2026-12-21T14:19:58Z"
+    },
+    {
+      "id": "W01",
+      "run": "R07",
+      "parent": "P01",
+      "role": "worker",
+      "can_start": false,
+      "reviewer": "P01",
+      "attempt": 1,
+      "client": "claude-code",
+      "model": "Sonnet 5.6",
+      "selection": "named",
+      "effort": "high",
+      "model_status": "confirmed",
+      "account": "C02",
+      "workflow": "in_review",
+      "runtime": "idle",
+      "active_at": "2026-12-21T14:18:50Z",
+      "heartbeat_at": "2026-12-21T14:19:50Z"
+    },
+    {
+      "id": "W02",
+      "run": "R07",
+      "parent": "M01",
+      "role": "worker",
+      "can_start": true,
+      "reviewer": "P01",
+      "attempt": 2,
+      "client": "claude-code",
+      "model": "Sonnet 5.6",
+      "selection": "named",
+      "effort": "xhigh",
+      "model_status": "confirmed",
+      "account": "C02",
+      "workflow": "working",
+      "runtime": "active",
+      "active_at": "2026-12-21T14:19:58Z",
+      "heartbeat_at": "2026-12-21T14:19:59Z"
+    },
+    {
+      "id": "W03",
+      "run": "R07",
+      "parent": "W02",
+      "role": "worker",
+      "can_start": false,
+      "reviewer": "P01",
+      "attempt": 1,
+      "client": "codex",
+      "model": "Terra 6.1",
+      "selection": "default",
+      "effort": "max",
+      "model_status": "confirmed",
+      "account": "X01",
+      "workflow": "working",
+      "runtime": "active",
+      "active_at": "2026-12-21T14:19:59Z",
+      "heartbeat_at": "2026-12-21T14:20:00Z"
+    },
+    {
+      "id": "M02",
+      "run": "R08",
+      "parent": null,
+      "role": "manager",
+      "can_start": true,
+      "reviewer": null,
+      "attempt": 1,
+      "client": "codex",
+      "model": "Luna 6",
+      "selection": "named",
+      "effort": "max",
+      "model_status": "confirmed",
+      "account": "X01",
+      "workflow": "idle",
+      "runtime": "idle",
+      "active_at": "2026-12-21T14:05:38Z",
+      "heartbeat_at": "2026-12-21T14:19:50Z"
+    },
+    {
+      "id": "P02",
+      "run": "R08",
+      "parent": "M02",
+      "role": "planner",
+      "can_start": false,
+      "reviewer": null,
+      "attempt": 1,
+      "client": "codex",
+      "model": "Astra 6.3",
+      "selection": "default",
+      "effort": "xhigh",
+      "model_status": "confirmed",
+      "account": "X01",
+      "workflow": "planning",
+      "runtime": "active",
+      "active_at": "2026-12-21T14:19:48Z",
+      "heartbeat_at": "2026-12-21T14:19:58Z"
+    }
+  ],
+  "accounts": [
+    {
+      "alias": "C02",
+      "email": null,
+      "provider": "claude-code",
+      "availability": "available",
+      "active_turns": 1,
+      "bench_reason": null,
+      "bench_until": null,
+      "estimate": false,
+      "windows": [
+        {
+          "scope": "5h",
+          "used": 0.44,
+          "resets_at": "2026-12-21T17:00:00Z"
+        },
+        {
+          "scope": "weekly",
+          "used": 0.61,
+          "resets_at": "2026-12-23T09:00:00Z"
+        }
+      ],
+      "sample_source": "client_event",
+      "sample_age_s": 60
+    },
+    {
+      "alias": "X01",
+      "email": null,
+      "provider": "codex",
+      "availability": "available",
+      "active_turns": 2,
+      "bench_reason": null,
+      "bench_until": null,
+      "estimate": false,
+      "windows": [
+        {
+          "scope": "5h",
+          "used": 0.18,
+          "resets_at": "2026-12-21T17:40:00Z"
+        },
+        {
+          "scope": "weekly",
+          "used": 0.4,
+          "resets_at": "2026-12-26T14:00:00Z"
+        }
+      ],
+      "sample_source": "client_event",
+      "sample_age_s": 60
+    }
+  ],
+  "events": [
+    {
+      "seq": 118,
+      "at": "2026-12-21T14:18:50Z",
+      "run": "R07",
+      "action": "report_submitted",
+      "subjects": [
+        "W01",
+        "P01"
+      ],
+      "from_account": null,
+      "to_account": null,
+      "retained_changes": null,
+      "version": 3,
+      "round": 2
+    },
+    {
+      "seq": 115,
+      "at": "2026-12-21T13:52:10Z",
+      "run": "R07",
+      "action": "session_started",
+      "subjects": [
+        "W02",
+        "M01"
+      ],
+      "from_account": null,
+      "to_account": null,
+      "retained_changes": null,
+      "version": null,
+      "round": null
+    },
+    {
+      "seq": 114,
+      "at": "2026-12-21T13:50:00Z",
+      "run": "R07",
+      "action": "plan_released",
+      "subjects": [
+        "P01",
+        "M01"
+      ],
+      "from_account": null,
+      "to_account": null,
+      "retained_changes": null,
+      "version": 3,
+      "round": null
+    },
+    {
+      "seq": 113,
+      "at": "2026-12-21T13:45:00Z",
+      "run": "R07",
+      "action": "run_opened",
+      "subjects": [
+        "R07",
+        "M01"
+      ],
+      "from_account": null,
+      "to_account": null,
+      "retained_changes": null,
+      "version": null,
+      "round": null
+    },
+    {
+      "seq": 112,
+      "at": "2026-12-21T14:05:38Z",
+      "run": "R08",
+      "action": "session_started",
+      "subjects": [
+        "P02",
+        "M02"
+      ],
+      "from_account": null,
+      "to_account": null,
+      "retained_changes": null,
+      "version": null,
+      "round": null
+    },
+    {
+      "seq": 111,
+      "at": "2026-12-21T14:05:00Z",
+      "run": "R08",
+      "action": "run_opened",
+      "subjects": [
+        "R08",
+        "M02"
+      ],
+      "from_account": null,
+      "to_account": null,
+      "retained_changes": null,
+      "version": null,
+      "round": null
+    }
+  ]
+}

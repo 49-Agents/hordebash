@@ -1,0 +1,79 @@
+[
+ {
+  "type": "assistant",
+  "apiError": "usage_limit_reached",
+  "apiErrorStatus": 429,
+  "apiErrorType": "rate_limit_error",
+  "error": "rate_limit",
+  "isApiErrorMessage": true,
+  "apiErrorParams": {
+   "rate_limit_info": {
+    "status": "rejected",
+    "resetsAt": 1796515200,
+    "rateLimitType": "seven_day",
+    "overageStatus": "rejected",
+    "overageDisabledReason": "org_level_disabled",
+    "isUsingOverage": false
+   }
+  },
+  "quotaLimits": {
+   "status": "rejected",
+   "resetsAt": 1796515200,
+   "unifiedRateLimitFallbackAvailable": false,
+   "rateLimitType": "seven_day",
+   "overageStatus": "rejected",
+   "overageDisabledReason": "org_level_disabled",
+   "upgradePaths": [
+    "overage"
+   ],
+   "isUsingOverage": false
+  },
+  "version": "2.1.329",
+  "timestamp": "2026-12-04T03:05:26.471Z",
+  "failedResponseHadNoToolCall": true,
+  "perTurnEffort": "high",
+  "message_model": "<synthetic>",
+  "message_text": [
+   "You've hit your weekly limit · resets Dec 5, 7pm (America/New_York)"
+  ]
+ },
+ {
+  "type": "assistant",
+  "apiError": "usage_limit_reached",
+  "apiErrorStatus": 429,
+  "apiErrorType": "rate_limit_error",
+  "error": "rate_limit",
+  "isApiErrorMessage": true,
+  "apiErrorParams": {
+   "rate_limit_info": {
+    "status": "rejected",
+    "resetsAt": 1797562800,
+    "rateLimitType": "seven_day",
+    "overageStatus": "rejected",
+    "overageDisabledReason": "org_level_disabled",
+    "isUsingOverage": false
+   },
+   "plan_limit_line": "You've hit your weekly limit · resets Dec 17, 10pm (America/New_York)"
+  },
+  "quotaLimits": {
+   "status": "rejected",
+   "resetsAt": 1797562800,
+   "unifiedRateLimitFallbackAvailable": false,
+   "rateLimitType": "seven_day",
+   "overageStatus": "rejected",
+   "overageDisabledReason": "org_level_disabled",
+   "upgradePaths": [
+    "overage"
+   ],
+   "isUsingOverage": false
+  },
+  "version": "2.1.351",
+  "timestamp": "2026-12-17T02:09:49.025Z",
+  "failedResponseHadNoToolCall": true,
+  "perTurnEffort": "medium",
+  "message_model": "<synthetic>",
+  "message_text": [
+   "You've hit your weekly limit · resets Dec 17, 10pm (America/New_York)"
+  ]
+ }
+]

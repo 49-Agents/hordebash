@@ -1,0 +1,18 @@
+{
+  "name": "hordebash",
+  "version": "0.1.0",
+  "description": "Run a fleet of AI coding sessions from one chat, with a live local page. Also includes the classic Manager and Builder loop.",
+  "author": {
+    "name": "49agents LLC"
+  },
+  "license": "MIT",
+  "keywords": [
+    "fleet",
+    "manager",
+    "planner",
+    "worker",
+    "tmux",
+    "mcp"
+  ],
+  "skills": "./skills/"
+}

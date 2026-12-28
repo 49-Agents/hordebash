@@ -1,0 +1,15 @@
+[Unit]
+Description=Hordebash fleet snapshot publisher and read-only page (loopback only)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h
+# Path of the `hordebash` command; `pipx install` puts it in ~/.local/bin. Change it if yours is elsewhere.
+# The state folder is ~/.hordebash/fleet. Add --show-emails after "publish" to show login emails on the page.
+ExecStart=/bin/bash -c 'set -u; A="%h/.local/bin/hordebash"; OUT="%h/.hordebash/fleet/web"; mkdir -p "$OUT"; "$A" fleet publish --out "$OUT" --interval 5 & pub=$!; "$A" fleet view --snapshot-dir "$OUT" --host 127.0.0.1 --port 2150 & view=$!; stopping=0; term() { stopping=1; kill -TERM "$pub" "$view" 2>/dev/null || true; }; trap term INT TERM; wait -n "$pub" "$view"; rc=$?; if [ "$stopping" -eq 1 ]; then wait; exit 0; fi; kill -TERM "$pub" "$view" 2>/dev/null || true; wait; [ "$rc" -eq 0 ] && exit 1 || exit "$rc"'
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

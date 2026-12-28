@@ -1,0 +1,18 @@
+{
+  "mcp_port": 2151,
+  "web_port": 2150,
+  "accounts": [
+    {
+      "ref": "claude-main",
+      "alias": "C01",
+      "provider": "claude-code",
+      "home": "~/.claude"
+    },
+    {
+      "ref": "codex-main",
+      "alias": "X01",
+      "provider": "codex",
+      "home": "~/.codex"
+    }
+  ]
+}
